@@ -1,0 +1,51 @@
+package sele;
+
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class AmazonFullAutomation {
+	WebDriver driver;
+	    public static void main(String[] args) throws InterruptedException {
+	    	System.setProperty("webdriver.edge.driver", "C:\\Users\\nithy\\Downloads\\edgedriver_win64 (1)\\msedgedriver.exe");
+	    	WebDriver driver = new EdgeDriver();
+	        driver.get("https://www.amazon.in"); // Replace with the desired Amazon URL
+	        
+	        
+	        WebElement searchBox = driver.findElement(By.id("twotabsearchtextbox"));
+	        searchBox.sendKeys("wireless headphones");
+	        searchBox.submit();
+	        Thread.sleep(5000);
+	        
+	        WebElement firstResult = driver.findElement(By.cssSelector(".s-result-item h2 a"));
+	        firstResult.click();
+	        Thread.sleep(2000);
+	        
+	        String w1=driver.getWindowHandle();
+			System.out.println(w1);
+			
+			Set<String>w2=driver.getWindowHandles();
+			
+			for(String win : w2)
+			{
+				System.out.println(win);
+				driver.switchTo().window(win);
+			}
+			
+			
+	        
+	        WebElement cart=driver.findElement(By.xpath("//*[@id='add-to-cart-button']"));
+	        Actions act=new Actions(driver);
+	      	act.moveToElement(cart).build().perform();
+	      	cart.click();
+	      	Thread.sleep(2000);
+	        
+	        
+	    }
+	}
+
+
